@@ -518,6 +518,9 @@ section{padding-block:44px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* private visit count: counted once per browser via abacus.jasoncameron.dev, nothing shown on the page */
+(()=>{try{if(localStorage.getItem('fo-visited')==='1')return;fetch('https://abacus.jasoncameron.dev/hit/fjoyshee.github.io/portfolio-views').then(r=>{if(r.ok)localStorage.setItem('fo-visited','1');}).catch(()=>{});}catch(e){}})();
+
 /* footer year */
 $('#yr').textContent=new Date().getFullYear();
 
